@@ -18,10 +18,14 @@ const Profile = () => {
     const headers = {
       "Content-Type": "application/json",
     };
+    let check = router.state.type;
+    if (check === "Society") {
+      check = "faculty";  
+    }
     axios
       .post(
-        `${baseApiURL()}/${router.state.type}/details/getDetails`,
-        { employeeId: router.state.loginid },
+        `${baseApiURL()}/${check}/details/getDetails`,
+        { societyId: router.state.loginid },
         {
           headers: headers,
         }
@@ -32,7 +36,7 @@ const Profile = () => {
           dispatch(
             setUserData({
               fullname: `${response.data.user[0].firstName} ${response.data.user[0].middleName} ${response.data.user[0].lastName}`,
-              employeeId: response.data.user[0].employeeId,
+              societyId: response.data.user[0].societyId,
             })
           );
         } else {
@@ -95,7 +99,6 @@ const Profile = () => {
         console.error(error);
       });
   };
-
   return (
     <div className="w-full mx-auto my-8 flex justify-between items-start">
       {data && (
@@ -107,7 +110,7 @@ const Profile = () => {
             </p>
             <div className="mt-3">
               <p className="text-lg font-normal mb-2">
-                Employee Id: {data[0].employeeId}
+                Society Id: {data[0].societyId}
               </p>
               <p className="text-lg font-normal mb-2">Post: {data[0].post}</p>
               <p className="text-lg font-normal mb-2">
@@ -117,7 +120,7 @@ const Profile = () => {
                 Phone Number: {data[0].phoneNumber}
               </p>
               <p className="text-lg font-normal mb-2">
-                Department: {data[0].department}
+                Category: {data[0].category}
               </p>
             </div>
             <button

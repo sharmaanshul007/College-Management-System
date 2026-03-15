@@ -39,7 +39,6 @@ const studentDetails = new mongoose.Schema({
   },
   profile: {
     type: String,
-    required: true,
   }
 }, { timestamps: true });
 

@@ -31,7 +31,7 @@ const addDetails = async (req, res) => {
                 message: "Student With This Enrollment Already Exists",
             });
         }
-        user = await studentDetails.create({ ...req.body, profile: req.file.filename });
+        user = await studentDetails.create({ ...req.body });
         const data = {
             success: true,
             message: "Student Details Added!",

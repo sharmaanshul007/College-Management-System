@@ -31,7 +31,7 @@ const Branch = () => {
   };
 
   const addBranchHandler = () => {
-    toast.loading("Adding Branch");
+    toast.loading("Adding Category");
     const headers = {
       "Content-Type": "application/json",
     };
@@ -42,7 +42,7 @@ const Branch = () => {
       .then((response) => {
         toast.dismiss();
         if (response.data.success) {
-          toast.success(response.data.message);
+          toast.success("Category Added Successfully");
           setData({ name: "", code: "" });
           getBranchHandler();
         } else {
@@ -58,7 +58,7 @@ const Branch = () => {
   const deleteBranchHandler = (id) => {
     const alert = prompt("Are You Sure? Type CONFIRM to continue");
     if (alert === "CONFIRM") {
-      toast.loading("Deleting Branch");
+      toast.loading("Deleting Category");
       const headers = {
         "Content-Type": "application/json",
       };
@@ -69,7 +69,7 @@ const Branch = () => {
         .then((response) => {
           toast.dismiss();
           if (response.data.success) {
-            toast.success(response.data.message);
+            toast.success("Category Deleted Successfully");
             getBranchHandler();
           } else {
             toast.error(response.data.message);
@@ -84,7 +84,7 @@ const Branch = () => {
   return (
     <div className="w-full mx-auto mt-10 flex justify-center items-start flex-col mb-10">
       <div className="flex justify-between items-center w-full">
-        <Heading title="Add Branch" />
+        <Heading title="Add Category" />
         <div className="flex justify-end items-center w-full">
           <button
             className={`${
@@ -92,7 +92,7 @@ const Branch = () => {
             }border-blue-500 px-4 py-2 text-black rounded-sm mr-6`}
             onClick={() => setSelected("add")}
           >
-            Add Branch
+            Add Category
           </button>
           <button
             className={`${
@@ -100,7 +100,7 @@ const Branch = () => {
             }border-blue-500 px-4 py-2 text-black rounded-sm`}
             onClick={() => setSelected("view")}
           >
-            View Branch
+            View Category
           </button>
         </div>
       </div>
@@ -108,7 +108,7 @@ const Branch = () => {
         <div className="flex flex-col justify-center items-center w-full mt-8">
           <div className="w-[40%]">
             <label htmlFor="name" className="leading-7 text-sm ">
-              Enter Branch Name
+              Enter Category Name
             </label>
             <input
               type="name"
@@ -122,7 +122,7 @@ const Branch = () => {
             className="mt-6 bg-blue-500 px-6 py-3 text-white"
             onClick={addBranchHandler}
           >
-            Add Branch
+            Add Category
           </button>
         </div>
       )}

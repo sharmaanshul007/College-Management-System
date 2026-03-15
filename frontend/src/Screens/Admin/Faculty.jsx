@@ -9,7 +9,7 @@ const Faculty = () => {
   return (
     <div className="w-full mx-auto mt-10 flex justify-center items-start flex-col mb-10">
       <div className="flex justify-between items-center w-full">
-        <Heading title="Faculty Details" />
+        <Heading title="Society Details" />
         <div className="flex justify-end items-center w-full">
           <button
             className={`${
@@ -17,7 +17,7 @@ const Faculty = () => {
             }border-blue-500 px-4 py-2 text-black rounded-sm mr-6`}
             onClick={() => setSelected("add")}
           >
-            Add Faculty
+            Add Society
           </button>
           <button
             className={`${
@@ -25,7 +25,7 @@ const Faculty = () => {
             }border-blue-500 px-4 py-2 text-black rounded-sm`}
             onClick={() => setSelected("edit")}
           >
-            Edit Faculty
+            Edit Society
           </button>
         </div>
       </div>

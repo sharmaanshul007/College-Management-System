@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const facultyDetails = new mongoose.Schema({
-  employeeId: {
+  societyId: {
     type: Number,
     required: true,
   },
@@ -11,11 +11,9 @@ const facultyDetails = new mongoose.Schema({
   },
   middleName: {
     type: String,
-    required: true,
   },
   lastName: {
     type: String,
-    required: true,
   },
   email: {
     type: String,
@@ -25,15 +23,11 @@ const facultyDetails = new mongoose.Schema({
     type: Number,
     required: true,
   },
-  department: {
+  category: {
     type: String,
     required: true,
   },
-  gender: {
-    type: String,
-    required: true,
-  },
-  experience: {
+  age: {
     type: Number,
     required: true,
   },

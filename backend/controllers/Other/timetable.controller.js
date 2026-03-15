@@ -2,7 +2,7 @@ const Timetable = require("../../models/Other/timetable.model");
 
 const getTimetable = async (req, res) => {
     try {
-        let timetable = await Timetable.find(req.body);
+        let timetable = await Timetable.find({});
         if (timetable) {
             res.json(timetable);
         } else {
@@ -15,28 +15,18 @@ const getTimetable = async (req, res) => {
 }
 
 const addTimetable = async (req, res) => {
-    let { semester, branch } = req.body;
+    let {  category, name} = req.body;
+    console.log(req.file.filename);
     try {
-        let timetable = await Timetable.findOne({ semester, branch });
-        if (timetable) {
-            await Timetable.findByIdAndUpdate(timetable._id, {
-                semester, branch, link: req.file.filename
-            });
-            const data = {
-                success: true,
-                message: "Timetable Updated!",
-            };
-            res.json(data);
-        } else {
             await Timetable.create({
-                semester, branch, link: req.file.filename
+                category, link: req.file.filename, name: name
             });
             const data = {
                 success: true,
                 message: "Timetable Added!",
             };
             res.json(data);
-        }
+        
     } catch (error) {
         console.log(error)
         res.status(500).json({ success: false, message: "Internal Server Error" });

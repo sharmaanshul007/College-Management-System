@@ -8,18 +8,16 @@ const EditFaculty = () => {
   const [file, setFile] = useState();
   const [searchActive, setSearchActive] = useState(false);
   const [data, setData] = useState({
-    employeeId: "",
-    firstName: "",
-    middleName: "",
-    lastName: "",
-    email: "",
-    phoneNumber: "",
-    department: "",
-    gender: "",
-    experience: "",
-    post: "",
-    profile: "",
-  });
+      societyId: "",
+      firstName: "",
+      middleName: "",
+      lastName: "",
+      email: "",
+      phoneNumber: "",
+      category: "",
+      age: "",
+      post: "",
+    });
   const [id, setId] = useState();
   const [search, setSearch] = useState();
   const [previewImage, setPreviewImage] = useState("");
@@ -38,16 +36,17 @@ const EditFaculty = () => {
       "Content-Type": "multipart/form-data",
     };
     const formData = new FormData();
-    formData.append("employeeId", data.employeeId);
+    formData.append("societyId", data.societyId);
     formData.append("firstName", data.firstName);
     formData.append("middleName", data.middleName);
     formData.append("lastName", data.lastName);
     formData.append("email", data.email);
     formData.append("phoneNumber", data.phoneNumber);
-    formData.append("department", data.department);
-    formData.append("experience", data.experience);
-    formData.append("gender", data.gender);
+    formData.append("category", data.category);
+    formData.append("age", data.age);
     formData.append("post", data.post);
+    formData.append("type", "profile");
+    formData.append("profile", file);
     if (file) {
       formData.append("type", "profile");
       formData.append("profile", file);
@@ -74,35 +73,34 @@ const EditFaculty = () => {
   const searchFacultyHandler = (e) => {
     setSearchActive(true);
     e.preventDefault();
-    toast.loading("Getting Faculty");
+    toast.loading("Getting Society");
     const headers = {
       "Content-Type": "application/json",
     };
     axios
       .post(
         `${baseApiURL()}/faculty/details/getDetails`,
-        { employeeId: search },
+        { societyId: search },
         { headers }
       )
       .then((response) => {
         toast.dismiss();
         if (response.data.user.length === 0) {
-          toast.error("No Faculty Found!");
+          toast.error("No Society Found!");
         } else {
-          toast.success(response.data.message);
+          toast.success("Society Found");
           setId(response.data.user[0]._id);
           setData({
-            employeeId: response.data.user[0].employeeId,
+            societyId: response.data.user[0].societyId,
             firstName: response.data.user[0].firstName,
             middleName: response.data.user[0].middleName,
             lastName: response.data.user[0].lastName,
             email: response.data.user[0].email,
             phoneNumber: response.data.user[0].phoneNumber,
             post: response.data.user[0].post,
-            department: response.data.user[0].department,
-            gender: response.data.user[0].gender,
+            category: response.data.user[0].category,
             profile: response.data.user[0].profile,
-            experience: response.data.user[0].experience,
+            age: response.data.user[0].age,
           });
         }
       })
@@ -119,15 +117,15 @@ const EditFaculty = () => {
     setId("");
     setPreviewImage();
     setData({
-      employeeId: "",
+      societyId: "",
       firstName: "",
       middleName: "",
       lastName: "",
       email: "",
       phoneNumber: "",
-      department: "",
-      gender: "",
-      experience: "",
+      category: "",
+      
+      age: "",
       post: "",
       profile: "",
     });
@@ -141,7 +139,7 @@ const EditFaculty = () => {
         <input
           type="text"
           className="px-6 py-3 w-full outline-none"
-          placeholder="Employee Id."
+          placeholder="Society Id."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -201,15 +199,15 @@ const EditFaculty = () => {
             />
           </div>
           <div className="w-[40%]">
-            <label htmlFor="employeeId" className="leading-7 text-sm ">
-              Enter Employee Id
+            <label htmlFor="societyId" className="leading-7 text-sm ">
+              Enter Society Id
             </label>
             <input
               disabled
               type="number"
-              id="employeeId"
-              value={data.employeeId}
-              onChange={(e) => setData({ ...data, employeeId: e.target.value })}
+              id="societyId"
+              value={data.societyId}
+              onChange={(e) => setData({ ...data, societyId: e.target.value })}
               className="w-full bg-blue-50 rounded border focus:border-dark-green focus:bg-secondary-light focus:ring-2 focus:ring-light-green text-base outline-none py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
             />
           </div>
@@ -253,13 +251,13 @@ const EditFaculty = () => {
           </div>
           <div className="w-[40%]">
             <label htmlFor="experience" className="leading-7 text-sm ">
-              Experience
+              Age
             </label>
             <input
               type="number"
-              id="experience"
-              value={data.experience}
-              onChange={(e) => setData({ ...data, experience: e.target.value })}
+              id="age"
+              value={data.age}
+              onChange={(e) => setData({ ...data, age: e.target.value })}
               className="w-full bg-blue-50 rounded border focus:border-dark-green focus:bg-secondary-light focus:ring-2 focus:ring-light-green text-base outline-none py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
             />
           </div>
@@ -306,7 +304,7 @@ const EditFaculty = () => {
             type="submit"
             className="bg-blue-500 px-6 py-3 rounded-sm mb-6 text-white"
           >
-            Update Faculty
+            Update Society
           </button>
         </form>
       )}

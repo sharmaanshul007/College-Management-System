@@ -8,15 +8,14 @@ const AddFaculty = () => {
   const [file, setFile] = useState();
   const [branch, setBranch] = useState();
   const [data, setData] = useState({
-    employeeId: "",
+    societyId: "",
     firstName: "",
     middleName: "",
     lastName: "",
     email: "",
     phoneNumber: "",
-    department: "",
-    gender: "",
-    experience: "",
+    category: "",
+    age: "",
     post: "",
   });
   const [previewImage, setPreviewImage] = useState("");
@@ -56,15 +55,14 @@ const AddFaculty = () => {
       "Content-Type": "multipart/form-data",
     };
     const formData = new FormData();
-    formData.append("employeeId", data.employeeId);
+    formData.append("societyId", data.societyId);
     formData.append("firstName", data.firstName);
     formData.append("middleName", data.middleName);
     formData.append("lastName", data.lastName);
     formData.append("email", data.email);
     formData.append("phoneNumber", data.phoneNumber);
-    formData.append("department", data.department);
-    formData.append("experience", data.experience);
-    formData.append("gender", data.gender);
+    formData.append("category", data.category);
+    formData.append("age", data.age);
     formData.append("post", data.post);
     formData.append("type", "profile");
     formData.append("profile", file);
@@ -78,8 +76,8 @@ const AddFaculty = () => {
           toast.success(response.data.message);
           axios
             .post(`${baseApiURL()}/faculty/auth/register`, {
-              loginid: data.employeeId,
-              password: data.employeeId,
+              loginid: data.societyId,
+              password: data.societyId,
             })
             .then((response) => {
               toast.dismiss();
@@ -88,15 +86,14 @@ const AddFaculty = () => {
                 setFile();
                 setPreviewImage();
                 setData({
-                  employeeId: "",
+                  societyId: "",
                   firstName: "",
                   middleName: "",
                   lastName: "",
                   email: "",
                   phoneNumber: "",
-                  department: "",
-                  gender: "",
-                  experience: "",
+                  category: "",
+                  age: "",
                   post: "",
                 });
               } else {
@@ -159,14 +156,14 @@ const AddFaculty = () => {
         />
       </div>
       <div className="w-[40%]">
-        <label htmlFor="employeeId" className="leading-7 text-sm ">
-          Enter Employee Id
+        <label htmlFor="societyId" className="leading-7 text-sm ">
+          Enter Society Id
         </label>
         <input
           type="number"
-          id="employeeId"
-          value={data.employeeId}
-          onChange={(e) => setData({ ...data, employeeId: e.target.value })}
+          id="societyId"
+          value={data.societyId}
+          onChange={(e) => setData({ ...data, societyId: e.target.value })}
           className="w-full bg-blue-50 rounded border focus:border-dark-green focus:bg-secondary-light focus:ring-2 focus:ring-light-green text-base outline-none py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
         />
       </div>
@@ -196,13 +193,13 @@ const AddFaculty = () => {
       </div>
       <div className="w-[40%]">
         <label htmlFor="branch" className="leading-7 text-sm ">
-          Select Department
+          Select category
         </label>
         <select
           id="branch"
           className="px-2 bg-blue-50 py-3 rounded-sm text-base w-full accent-blue-700 mt-1"
-          value={data.department}
-          onChange={(e) => setData({ ...data, department: e.target.value })}
+          value={data.category}
+          onChange={(e) => setData({ ...data, category: e.target.value })}
         >
           <option defaultValue>-- Select --</option>
           {branch?.map((branch) => {
@@ -227,30 +224,16 @@ const AddFaculty = () => {
         />
       </div>
       <div className="w-[95%] flex justify-evenly items-center">
+        
         <div className="w-[25%]">
-          <label htmlFor="gender" className="leading-7 text-sm ">
-            Select Gender
-          </label>
-          <select
-            id="gender"
-            className="px-2 bg-blue-50 py-3 rounded-sm text-base w-full accent-blue-700 mt-1"
-            value={data.gender}
-            onChange={(e) => setData({ ...data, gender: e.target.value })}
-          >
-            <option defaultValue>-- Select --</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
-        </div>
-        <div className="w-[25%]">
-          <label htmlFor="experience" className="leading-7 text-sm ">
-            Enter Experience
+          <label htmlFor="age" className="leading-7 text-sm ">
+            Enter Age
           </label>
           <input
             type="number"
-            id="experience"
-            value={data.experience}
-            onChange={(e) => setData({ ...data, experience: e.target.value })}
+            id="age"
+            value={data.age}
+            onChange={(e) => setData({ ...data, age: e.target.value })}
             className="w-full bg-blue-50 rounded border focus:border-dark-green focus:bg-secondary-light focus:ring-2 focus:ring-light-green text-base outline-none py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
           />
         </div>
@@ -285,7 +268,7 @@ const AddFaculty = () => {
         type="submit"
         className="bg-blue-500 px-6 py-3 rounded-sm my-6 text-white"
       >
-        Add New Faculty
+        Add New Society
       </button>
     </form>
   );

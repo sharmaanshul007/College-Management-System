@@ -11,11 +11,17 @@ const Login = () => {
   const { register, handleSubmit } = useForm();
   const onSubmit = (data) => {
     if (data.login !== "" && data.password !== "") {
+      console.log("Hi");
       const headers = {
         "Content-Type": "application/json",
       };
+      let newSelected = selected;
+      if(newSelected === "Society"){
+        newSelected = "faculty";
+
+      } 
       axios
-        .post(`${baseApiURL()}/${selected.toLowerCase()}/auth/login`, data, {
+        .post(`${baseApiURL()}/${newSelected.toLowerCase()}/auth/login`, data, {
           headers: headers,
         })
         .then((response) => {
@@ -93,11 +99,11 @@ const Login = () => {
         </button>
         <button
           className={`text-blue-500 mr-6 text-base font-semibold hover:text-blue-700 ease-linear duration-300 hover:ease-linear hover:duration-300 hover:transition-all transition-all ${
-            selected === "Faculty" && "border-b-2 border-green-500"
+            selected === "Society" && "border-b-2 border-green-500"
           }`}
-          onClick={() => setSelected("Faculty")}
+          onClick={() => setSelected("Society")}
         >
-          Faculty
+          Society Login
         </button>
         <button
           className={`text-blue-500 mr-6 text-base font-semibold hover:text-blue-700 ease-linear duration-300 hover:ease-linear hover:duration-300 hover:transition-all transition-all ${

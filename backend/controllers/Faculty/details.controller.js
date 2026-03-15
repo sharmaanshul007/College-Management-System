@@ -22,17 +22,18 @@ const getDetails = async (req, res) => {
 
 const addDetails = async (req, res) => {
     try {
-        let user = await facultyDetails.findOne({ employeeId: req.body.employeeId });
+        let user = await facultyDetails.findOne({ societyId: req.body.societyId });
         if (user) {
             return res.status(400).json({
                 success: false,
-                message: "Faculty With This EmployeeId Already Exists",
+                message: "Society With This societyId Already Exists",
             });
         }
+        console.log(req.body);
         user = await facultyDetails.create({ ...req.body, profile: req.file.filename });
         const data = {
             success: true,
-            message: "Faculty Details Added!",
+            message: "Society Details Added!",
             user,
         };
         res.json(data);
@@ -53,7 +54,7 @@ const updateDetails = async (req, res) => {
         if (!user) {
             return res.status(400).json({
                 success: false,
-                message: "No Faculty Found",
+                message: "No Society Found",
             });
         }
         const data = {
@@ -74,7 +75,7 @@ const deleteDetails = async (req, res) => {
         if (!user) {
             return res.status(400).json({
                 success: false,
-                message: "No Faculty Found",
+                message: "No Society Found",
             });
         }
         const data = {

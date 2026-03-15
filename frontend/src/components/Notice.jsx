@@ -31,7 +31,7 @@ const Notice = () => {
       };
     } else {
       data = {
-        type: ["student", "both", "faculty"],
+        type: ["student", "both", "society"],
       };
     }
     const headers = {
@@ -62,7 +62,7 @@ const Notice = () => {
       };
     } else {
       data = {
-        type: ["student", "both", "faculty"],
+        type: ["student", "both", "society"],
       };
     }
     const headers = {
@@ -182,7 +182,7 @@ const Notice = () => {
     <div className="w-full mx-auto flex justify-center items-start flex-col my-10">
       <div className="relative flex justify-between items-center w-full">
         <Heading title="Notices" />
-        {(router.pathname === "/faculty" || router.pathname === "/admin") &&
+        {(router.pathname === "/society" || router.pathname === "/admin") &&
           (open ? (
             <button
               className="absolute right-2 flex justify-center items-center border-2 border-red-500 px-3 py-2 rounded text-red-500"
@@ -218,7 +218,7 @@ const Notice = () => {
                     router.pathname === "/admin") && (
                     <div className="absolute flex justify-center items-center right-4 bottom-3">
                       <span className="text-sm bg-blue-500 px-4 py-1 text-white rounded-full">
-                        {item.type}
+                        {item.type === "faculty" ? "Society" : "Student"}
                       </span>
                       <span
                         className="text-2xl group-hover:text-blue-500 ml-2 cursor-pointer hover:text-red-500"
@@ -311,7 +311,7 @@ const Notice = () => {
               onChange={(e) => setData({ ...data, type: e.target.value })}
             >
               <option value="student">Student</option>
-              <option value="faculty">Faculty</option>
+              <option value="faculty">Society</option>
               <option value="both">Both</option>
             </select>
           </div>

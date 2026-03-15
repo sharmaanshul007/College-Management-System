@@ -5,12 +5,12 @@ const TimeTable = new mongoose.Schema({
     type: String,
     required: true,
   },
-  branch: {
+  category: {
     type: String,
     required: true,
   },
-  semester: {
-    type: Number,
+  name:{
+    type: String,
     required: true,
   }
 }, { timestamps: true });

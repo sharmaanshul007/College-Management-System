@@ -5,19 +5,19 @@ import Heading from "../../components/Heading";
 import { AiOutlineClose } from "react-icons/ai";
 import toast from "react-hot-toast";
 import { baseApiURL } from "../../baseUrl";
+import { useSelector } from "react-redux";
 const Timetable = () => {
   const [addselected, setAddSelected] = useState({
-    branch: "",
-    semester: "",
+    category: "",
   });
   const [file, setFile] = useState();
-  const [branch, setBranch] = useState();
+  const [category, setCategory] = useState();
   const [previewUrl, setPreviewUrl] = useState("");
 
   useEffect(() => {
     getBranchData();
   }, []);
-
+  const user = useSelector((state) => state.userData);
   const getBranchData = () => {
     const headers = {
       "Content-Type": "application/json",
@@ -26,7 +26,7 @@ const Timetable = () => {
       .get(`${baseApiURL()}/branch/getBranch`, { headers })
       .then((response) => {
         if (response.data.success) {
-          setBranch(response.data.branches);
+          setCategory(response.data.branches);
         } else {
           toast.error(response.data.message);
         }
@@ -50,10 +50,10 @@ const Timetable = () => {
       "Content-Type": "multipart/form-data",
     };
     const formData = new FormData();
-    formData.append("branch", addselected.branch);
-    formData.append("semester", addselected.semester);
+    formData.append("category", addselected.category);
     formData.append("type", "timetable");
     formData.append("timetable", file);
+    formData.append("name", user.fullname);
     axios
       .post(`${baseApiURL()}/timetable/addTimetable`, formData, {
         headers: headers,
@@ -63,8 +63,7 @@ const Timetable = () => {
         if (response.data.success) {
           toast.success(response.data.message);
           setAddSelected({
-            branch: "",
-            semester: "",
+            category: "",
           });
           setFile("");
         } else {
@@ -87,41 +86,22 @@ const Timetable = () => {
         <div className="w-1/2 flex flex-col justify-center items-center">
           <p className="mb-4 text-xl font-medium">Add Timetable</p>
           <select
-            id="branch"
+            id="category"
             className="px-2 bg-blue-50 py-3 rounded-sm text-base w-[80%] accent-blue-700 mt-4"
-            value={addselected.branch}
+            value={addselected.category}
             onChange={(e) =>
-              setAddSelected({ ...addselected, branch: e.target.value })
+              setAddSelected({ ...addselected, category: e.target.value })
             }
           >
-            <option defaultValue>-- Select Branch --</option>
-            {branch &&
-              branch.map((branch) => {
+            <option defaultValue>-- Select Category --</option>
+            {category &&
+              category.map((branch) => {
                 return (
                   <option value={branch.name} key={branch.name}>
                     {branch.name}
                   </option>
                 );
               })}
-          </select>
-          <select
-            onChange={(e) =>
-              setAddSelected({ ...addselected, semester: e.target.value })
-            }
-            value={addselected.semester}
-            name="branch"
-            id="branch"
-            className="px-2 bg-blue-50 py-3 rounded-sm text-base w-[80%] accent-blue-700 mt-4"
-          >
-            <option defaultValue>-- Select Semester --</option>
-            <option value="1">1st Semester</option>
-            <option value="2">2nd Semester</option>
-            <option value="3">3rd Semester</option>
-            <option value="4">4th Semester</option>
-            <option value="5">5th Semester</option>
-            <option value="6">6th Semester</option>
-            <option value="7">7th Semester</option>
-            <option value="8">8th Semester</option>
           </select>
           {!addselected.link && (
             <label
